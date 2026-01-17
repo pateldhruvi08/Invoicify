@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+sqlalchemy
+pytesseract
+opencv-python
+pillow
+celery
+redis

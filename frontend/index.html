@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Digitizer | AI-Powered Processing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-globes">
+        <div class="globe globe-1"></div>
+        <div class="globe globe-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Invoicify</span>
+            </div>
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">History</a>
+                <a href="#" id="nav-search">Search</a>
+            </nav>
+            <div class="user-profile" id="user-profile">
+                <!-- Javascript will render this -->
+                <button id="login-btn" class="login-btn hidden">Login</button>
+                <div class="avatar-container hidden" id="avatar-container">
+                    <div class="avatar" id="avatar">A</div>
+                    <div class="dropdown-menu hidden" id="dropdown-menu">
+                        <div class="dropdown-item disabled">John Doe</div> <!-- Name Display -->
+                        <div class="dropdown-divider"></div>
+                        <div class="dropdown-item" id="action-logout">Logout</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero-section">
+                <h1>Digitize Your <br><span class="gradient-text">Invoices Instantly</span></h1>
+                <p>Upload your documents and let our AI extract the data for you.</p>
+
+                <div class="upload-area" id="drop-zone">
+                    <input type="file" id="file-input" hidden accept="image/*,application/pdf">
+                    <div class="upload-content">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <h3>Drag & Drop or Click to Upload</h3>
+                        <p>Supports JPG, PNG, PDF</p>
+                    </div>
+                </div>
+
+                <!-- Restricted Access Message -->
+                <div id="login-prompt" class="hidden"
+                    style="margin-top: 2rem; padding: 2rem; border: 1px dashed var(--glass-border); border-radius: 16px; background: rgba(0,0,0,0.2);">
+                    <i class="fa-solid fa-lock"
+                        style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem;"></i>
+                    <h3>Access Restricted</h3>
+                    <p>Please login to upload files and view your invoice history.</p>
+                </div>
+            </section>
+
+            <section id="search-section" class="hidden" style="margin-bottom: 2rem;">
+                <div class="search-container"
+                    style="background: var(--glass-bg); padding: 1.5rem; border-radius: 16px; border: 1px solid var(--glass-border); display: flex; gap: 1rem;">
+                    <i class="fa-solid fa-magnifying-glass"
+                        style="color: var(--text-secondary); font-size: 1.2rem; align-self: center;"></i>
+                    <input type="text" id="search-input" placeholder="Search by filename, vendor, or ID..."
+                        style="background: transparent; border: none; color: var(--text-primary); font-size: 1.1rem; width: 100%; outline: none;">
+                </div>
+            </section>
+
+            <section class="dashboard-section">
+                <div class="section-header">
+                    <h2>Recent Invoices</h2>
+                    <button class="refresh-btn" id="refresh-btn"><i class="fa-solid fa-rotate-right"></i>
+                        Refresh</button>
+                </div>
+
+                <div class="glass-table-container">
+                    <table id="invoice-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>File Name</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Vendor</th>
+                                <th>Amount</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Rows will be injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for details -->
+    <div class="modal-overlay" id="details-modal">
+        <div class="glass-modal">
+            <button class="close-modal" id="close-modal">&times;</button>
+            <h2 id="modal-filename">Invoice Details</h2>
+            <div class="modal-content">
+                <div class="data-group">
+                    <label>Raw Extracted Text</label>
+                    <textarea readonly id="modal-raw-text"></textarea>
+                </div>
+                <!-- Add more structured data fields here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+
+</html>
